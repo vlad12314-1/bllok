@@ -1,0 +1,5 @@
+C:\Users\Vlad_\Desktop\Новая папка (3)\Новая папка (2)\BookPoint\BookPoint\obj\Debug\net8.0\BookPoint.csproj.AssemblyReference.cache
+C:\Users\Vlad_\Desktop\Новая папка (3)\Новая папка (2)\BookPoint\BookPoint\obj\Debug\net8.0\BookPoint.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Vlad_\Desktop\Новая папка (3)\Новая папка (2)\BookPoint\BookPoint\obj\Debug\net8.0\BookPoint.AssemblyInfoInputs.cache
+C:\Users\Vlad_\Desktop\Новая папка (3)\Новая папка (2)\BookPoint\BookPoint\obj\Debug\net8.0\BookPoint.AssemblyInfo.cs
+C:\Users\Vlad_\Desktop\Новая папка (3)\Новая папка (2)\BookPoint\BookPoint\obj\Debug\net8.0\BookPoint.csproj.CoreCompileInputs.cache

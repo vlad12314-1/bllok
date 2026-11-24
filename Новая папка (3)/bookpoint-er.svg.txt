@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="600" fill="#ffffff"/>
+  <text x="30" y="24" font-size="16" font-weight="bold" fill="#222">BookPoint — ER-диаграмма (5 таблиц, MS SQL Server)</text>
+
+  <!-- readers -->
+  <g transform="translate(30,50)">
+    <rect width="250" height="132" fill="#eef3f8" stroke="#4a6d8c" rx="4"/>
+    <rect width="250" height="24" fill="#4a6d8c" rx="4"/>
+    <text x="10" y="17" font-size="13" font-weight="bold" fill="#fff">readers — читатели</text>
+    <text x="10" y="40" font-size="11" fill="#222">id             PK, int identity</text>
+    <text x="10" y="58" font-size="11" fill="#222">full_name      nvarchar(150) NOT NULL</text>
+    <text x="10" y="76" font-size="11" fill="#222">ticket_number  nvarchar(50) UQ</text>
+    <text x="10" y="94" font-size="11" fill="#222">email          nvarchar(150) NULL</text>
+    <text x="10" y="112" font-size="11" fill="#222">phone          nvarchar(30) NULL</text>
+    <text x="10" y="130" font-size="11" fill="#222">created_at     datetime2</text>
+  </g>
+
+  <!-- loans -->
+  <g transform="translate(410,50)">
+    <rect width="250" height="168" fill="#eef8ee" stroke="#3f7d44" rx="4"/>
+    <rect width="250" height="24" fill="#3f7d44" rx="4"/>
+    <text x="10" y="17" font-size="13" font-weight="bold" fill="#fff">loans — выдачи</text>
+    <text x="10" y="40" font-size="11" fill="#222">id               PK, int identity</text>
+    <text x="10" y="58" font-size="11" fill="#222">copy_id          FK → copies.id</text>
+    <text x="10" y="76" font-size="11" fill="#222">reader_id        FK → readers.id</text>
+    <text x="10" y="94" font-size="11" fill="#222">loan_date        datetime2</text>
+    <text x="10" y="112" font-size="11" fill="#222">return_due_date  datetime2</text>
+    <text x="10" y="130" font-size="11" fill="#222">return_date      datetime2, NULL = активна</text>
+    <text x="10" y="148" font-size="11" fill="#222">fine_amount      decimal(12,2), CHECK ≥ 0</text>
+    <text x="10" y="166" font-size="11" fill="#222">note             nvarchar(300)</text>
+  </g>
+
+  <!-- copies -->
+  <g transform="translate(790,50)">
+    <rect width="290" height="132" fill="#fdf3e7" stroke="#b07d3a" rx="4"/>
+    <rect width="290" height="24" fill="#b07d3a" rx="4"/>
+    <text x="10" y="17" font-size="13" font-weight="bold" fill="#fff">copies — экземпляры книг</text>
+    <text x="10" y="40" font-size="11" fill="#222">id                PK, int identity</text>
+    <text x="10" y="58" font-size="11" fill="#222">book_id           FK → books.id</text>
+    <text x="10" y="76" font-size="11" fill="#222">inventory_number  nvarchar(50) UNIQUE</text>
+    <text x="10" y="94" font-size="11" fill="#222">condition_note    nvarchar(300)</text>
+    <text x="10" y="112" font-size="11" fill="#222">status            в фонде / на руках / списан</text>
+    <text x="10" y="130" font-size="11" fill="#222">created_at        datetime2</text>
+  </g>
+
+  <!-- settings -->
+  <g transform="translate(30,350)">
+    <rect width="250" height="78" fill="#f8eeee" stroke="#8c4a4a" rx="4"/>
+    <rect width="250" height="24" fill="#8c4a4a" rx="4"/>
+    <text x="10" y="17" font-size="13" font-weight="bold" fill="#fff">settings — настройки</text>
+    <text x="10" y="40" font-size="11" fill="#222">id                 PK, int identity</text>
+    <text x="10" y="58" font-size="11" fill="#222">fine_rate_per_day  decimal(10,2), CHECK &gt; 0</text>
+  </g>
+
+  <!-- books -->
+  <g transform="translate(790,350)">
+    <rect width="290" height="132" fill="#f3eef8" stroke="#6d4a8c" rx="4"/>
+    <rect width="290" height="24" fill="#6d4a8c" rx="4"/>
+    <text x="10" y="17" font-size="13" font-weight="bold" fill="#fff">books — книги</text>
+    <text x="10" y="40" font-size="11" fill="#222">id          PK, int identity</text>
+    <text x="10" y="58" font-size="11" fill="#222">title       nvarchar(200) NOT NULL</text>
+    <text x="10" y="76" font-size="11" fill="#222">author      nvarchar(150) NOT NULL</text>
+    <text x="10" y="94" font-size="11" fill="#222">isbn        nvarchar(20) UNIQUE</text>
+    <text x="10" y="112" font-size="11" fill="#222">status      в каталоге / снята с каталога</text>
+    <text x="10" y="130" font-size="11" fill="#222">created_at  datetime2</text>
+  </g>
+
+  <!-- связи -->
+  <line x1="410" y1="108" x2="284" y2="108" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="330" y="102" font-size="10" fill="#555">N : 1</text>
+
+  <line x1="660" y1="126" x2="786" y2="126" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="700" y="120" font-size="10" fill="#555">N : 1</text>
+
+  <line x1="935" y1="182" x2="935" y2="346" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="942" y="264" font-size="10" fill="#555">N : 1</text>
+
+  <text x="30" y="560" font-size="11" fill="#555">Поток операции: читатель → выдача (loans) → экземпляр меняет статус «в фонде» → «на руках» → возврат: return_date и fine_amount в loans → экземпляр снова «в фонде».</text>
+  <text x="30" y="578" font-size="11" fill="#555">Активная выдача (loans.return_date NULL) — единственная для каждого экземпляра; штраф за просрочку = ставка из settings × дни просрочки.</text>
+</svg>

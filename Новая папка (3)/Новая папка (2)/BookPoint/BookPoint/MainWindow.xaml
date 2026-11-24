@@ -1,0 +1,16 @@
+<Window x:Class="BookPoint.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BookPoint" Height="500" Width="800">
+    <StackPanel Margin="10">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Читатель №: " VerticalAlignment="Center"/>
+            <TextBox x:Name="tbReader" Width="50" Margin="0,0,15,0"/>
+            <TextBlock Text="Экземпляр №: " VerticalAlignment="Center"/>
+            <TextBox x:Name="tbCopy" Width="50" Margin="0,0,15,0"/>
+            <Button Content="Выдать" Width="90" Click="BtnIssue_Click" Margin="0,0,15,0"/>
+            <Button Content="Вернуть" Width="90" Click="BtnReturn_Click"/>
+        </StackPanel>
+        <ListBox x:Name="lb" Height="380"/>
+    </StackPanel>
+</Window>
